@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINJI KIM | UI/UX & Brand Designer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0e12;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Noto Sans KR', 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Background Glows */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(13, 14, 18, 0) 70%);
+            top: -200px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+
+        .ambient-glow-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, rgba(13, 14, 18, 0) 70%);
+            bottom: 10%;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            color: var(--text-color);
+            text-decoration: none;
+            background: linear-gradient(45deg, #fff, var(--text-muted));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-color);
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 6rem 0;
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            word-break: keep-all;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(90deg, var(--card-border), transparent);
+        }
+
+        .about {
+            padding: 6rem 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            word-break: keep-all;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background-color: rgba(99, 102, 241, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio / Works Section */
+        .works {
+            padding: 6rem 0;
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .work-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .work-media {
+            background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Style for embedded iframe */
+        .work-media iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        .work-card:hover .work-media iframe {
+            transform: scale(1.02);
+        }
+
+        .work-info {
+            padding: 1.8rem;
+        }
+
+        .work-category {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .work-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .work-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            word-break: keep-all;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .social-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            .work-media {
+                height: 280px;
+            }
+            header, footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            nav a {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="#" class="logo">MINJI.DESIGN</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#works">Works</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-tag">UI/UX & Brand Designer</div>
+            <h1>디지털 공간에<br><span>감성을 불어넣는</span> 디자이너</h1>
+            <p>안녕하세요, 사용자 중심의 직관적인 UI/UX 설계와 고유한 브랜드 가치를 시각화하는 디자이너 김민지입니다. 아름다움에 머무르지 않고 비즈니스의 성장과 사용자의 편리함을 조화롭게 디자인합니다.</p>
+            <div class="cta-buttons">
+                <a href="#works" class="btn btn-primary">프로젝트 보기</a>
+                <a href="#contact" class="btn btn-secondary">협업 문의하기</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <h2 class="section-title">ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>사용자 경험(UX)을 최우선으로 생각합니다.</h3>
+                    <p>단순히 화려한 화면을 넘어, 사용자가 제품을 사용하는 여정 전체에서의 매끄러운 흐름과 심리적 만족을 연구합니다. 데이터를 기반으로 사용성의 한계를 찾아내고, 이를 우아한 비주얼 인터페이스로 해결합니다.</p>
+                    <p>Figma와 Adobe Creative Suite를 깊이 있게 다루며, 프론트엔드 개발에 대한 이해를 바탕으로 개발 부서와의 유기적인 소통과 높은 완성도의 산출물을 만들어 냅니다.</p>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem; font-weight: 600;">Core Capabilities</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">Product Design</span>
+                        <span class="skill-tag">Brand Identity</span>
+                        <span class="skill-tag">Figma & Axure</span>
+                        <span class="skill-tag">Adobe Illustrator & Photoshop</span>
+                        <span class="skill-tag">Interaction Prototyping</span>
+                        <span class="skill-tag">Design System</span>
+                        <span class="skill-tag">HTML & CSS Literacy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Works Section -->
+        <section class="works" id="works">
+            <h2 class="section-title">FEATURED WORKS</h2>
+            <div class="works-grid">
+                
+                <!-- Work Card 1 (Behance Embed) -->
+                <div class="work-card">
+                    <div class="work-media">
+                        <!-- Embedded Behance project -->
+                        <iframe src="https://www.behance.net/embed/project/213118639?ilo0=1" allowfullscreen lazyload allow="clipboard-write" refererPolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">Behance Project</div>
+                        <h3 class="work-title">주요 비핸스 포트폴리오</h3>
+                        <p class="work-desc">Behance에 등재된 비주얼 아이덴티티 및 브랜딩 프로젝트입니다. 프레임 안에서 라이브로 인터랙션과 상세한 디자인 가이드를 감상해보세요.</p>
+                    </div>
+                </div>
+
+                <!-- Work Card 2 (Concept Showcase) -->
+                <div class="work-card">
+                    <div class="work-media" style="background: linear-gradient(135deg, #111827 0%, #312e81 100%);">
+                        <div style="text-align: center; color: rgba(255,255,255,0.85); padding: 2rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color: var(--accent-color); margin-bottom: 1rem;">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                            </svg>
+                            <h4 style="font-family:'Montserrat'; font-weight:700; font-size: 1.4rem; margin-bottom: 0.5rem; letter-spacing: 1px;">AURA FINTECH</h4>
+                            <p style="font-size: 0.85rem; opacity: 0.7;">Next-Gen Mobile Banking UX</p>
+                        </div>
+                    </div>
+                    <div class="work-info">
+                        <div class="work-category">Mobile App Concept</div>
+                        <h3 class="work-title">AURA 모바일 뱅킹 앱 UI/UX</h3>
+                        <p class="work-desc">복잡한 금융 거래 정보를 대시보드 중심의 미니멀 인터페이스로 재정의하여 사용자 인지 과부하를 줄인 차세대 핀테크 플랫폼 디자인 프로젝트입니다.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="contact-box">
+                <h2>Let's Create Together</h2>
+                <p>의미 있는 변화를 이끌어내는 새로운 여정을 함께 시작하고 싶습니다. 언제든 편하게 메시지를 보내주세요.</p>
+                <a href="mailto:minji.design@example.com" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    이메일 보내기
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 Minji Kim. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://behance.net" target="_blank">Behance</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>
